@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Shibli | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#3b82f6',
+                        secondary: '#64748b',
+                        dark: '#020617',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020617;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .skill-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .timeline-line {
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #3b82f6;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+        }
+        
+        .grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-display font-bold gradient-text">MS.</a>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Experience</a>
+                    <a href="#projects" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Projects</a>
+                    <a href="#skills" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Skills</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <button class="md:hidden text-white" onclick="toggleMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-card border-t border-white/5">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-slate-300 hover:text-white">About</a>
+                <a href="#experience" class="block text-slate-300 hover:text-white">Experience</a>
+                <a href="#projects" class="block text-slate-300 hover:text-white">Projects</a>
+                <a href="#skills" class="block text-slate-300 hover:text-white">Skills</a>
+                <a href="#contact" class="block text-slate-300 hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg grid-pattern pt-20">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 gs-reveal">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                        <span>Available for opportunities</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
+                        Muhammad <span class="gradient-text">Shibli</span>
+                    </h1>
+                    
+                    <h2 class="text-2xl md:text-3xl text-slate-400 font-light">
+                        Full Stack Developer
+                    </h2>
+                    
+                    <p class="text-lg text-slate-400 max-w-lg leading-relaxed">
+                        Building secure, scalable web applications with the MERN stack. 
+                        Specialized in React, Node.js, and cloud technologies. 
+                        Based in Abu Dhabi, UAE.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium transition-all hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="px-8 py-4 border border-slate-600 hover:border-blue-500 text-slate-300 hover:text-white rounded-full font-medium transition-all hover:scale-105">
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <div class="flex items-center space-x-6 pt-4">
+                        <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white transition-colors transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-white transition-colors transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="mailto:Pmuhammadshibli@gmail.com" class="text-slate-400 hover:text-white transition-colors transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative gs-reveal">
+                    <div class="relative w-full max-w-md mx-auto aspect-square">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl rotate-6 opacity-20 blur-xl"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl -rotate-6 opacity-20 blur-xl"></div>
+                        <img src="./ChatGPT Image Feb 9, 2026, 07_12_43 PM.png" alt="Muhammad Shibli" class="relative w-full h-full object-cover rounded-3xl shadow-2xl border border-white/10 grayscale hover:grayscale-0 transition-all duration-500">
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute -right-4 top-10 glass-card px-4 py-2 rounded-full animate-float">
+                            <span class="text-sm font-medium text-blue-400">MERN Stack</span>
+                        </div>
+                        <div class="absolute -left-4 bottom-20 glass-card px-4 py-2 rounded-full animate-float" style="animation-delay: 1s;">
+                            <span class="text-sm font-medium text-purple-400">React Specialist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="md:col-span-1 gs-reveal">
+                    <h2 class="text-4xl font-display font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></div>
+                </div>
+                
+                <div class="md:col-span-2 space-y-6 gs-reveal">
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        Full stack developer with hands-on experience building secure, scalable web applications. 
+                        I deliver clean, tested code and smooth user experiences, specializing in the MERN stack 
+                        (MongoDB, Express.js, React, Node.js) and REST APIs.
+                    </p>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        Recently completed an intensive 8-month MERN stack internship at Synnefo Solutions, 
+                        where I collaborated on real-world projects and gained practical experience in full-stack development.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6">
+                        <div class="text-center p-4 glass-card rounded-2xl">
+                            <div class="text-3xl font-bold gradient-text mb-1">2+</div>
+                            <div class="text-sm text-slate-400">Years Experience</div>
+                        </div>
+                        <div class="text-center p-4 glass-card rounded-2xl">
+                            <div class="text-3xl font-bold gradient-text mb-1">10+</div>
+                            <div class="text-sm text-slate-400">Projects</div>
+                        </div>
+                        <div class="text-center p-4 glass-card rounded-2xl">
+                            <div class="text-3xl font-bold gradient-text mb-1">8</div>
+                            <div class="text-sm text-slate-400">Months Internship</div>
+                        </div>
+                        <div class="text-center p-4 glass-card rounded-2xl">
+                            <div class="text-3xl font-bold gradient-text mb-1">5+</div>
+                            <div class="text-sm text-slate-400">Technologies</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-slate-900/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gs-reveal">
+                <h2 class="text-4xl font-display font-bold mb-4">Work <span class="gradient-text">Experience</span></h2>
+                <p class="text-slate-400">My professional journey</p>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 timeline-line"></div>
+                
+                <!-- Experience Item -->
+                <div class="relative pl-20 pb-12 gs-reveal">
+                    <div class="absolute left-6 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-900 shadow-lg shadow-blue-500/50"></div>
+                    <div class="glass-card p-8 rounded-2xl hover:border-blue-500/30 transition-colors">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-1">MERN Stack Intern</h3>
+                                <p class="text-blue-400 font-medium">Synnefo Solutions</p>
+                            </div>
+                            <span class="text-sm text-slate-500 mt-2 md:mt-0 bg-slate-800 px-3 py-1 rounded-full">Feb 2024 - Present</span>
+                        </div>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-blue-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Completed 8 months of intensive MERN stack training, mastering MongoDB, Express.js, React, and Node.js
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-blue-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Collaborated on real-world projects as a MERN Stack developer in a practical internship environment
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-blue-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Developed web applications using MERN Stack technologies with focus on clean, tested code
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Education Items -->
+                <div class="relative pl-20 pb-12 gs-reveal">
+                    <div class="absolute left-6 w-4 h-4 bg-purple-500 rounded-full border-4 border-slate-900 shadow-lg shadow-purple-500/50"></div>
+                    <div class="glass-card p-8 rounded-2xl hover:border-purple-500/30 transition-colors">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-1">Bachelor of Computer Application (BCA)</h3>
+                                <p class="text-purple-400 font-medium">University</p>
+                            </div>
+                            <span class="text-sm text-slate-500 mt-2 md:mt-0 bg-slate-800 px-3 py-1 rounded-full">2020 - 2023</span>
+                        </div>
+                        <p class="text-slate-300">Completed undergraduate degree in Computer Applications with focus on software development and web technologies.</p>
+                    </div>
+                </div>
+
+                <div class="relative pl-20 gs-reveal">
+                    <div class="absolute left-6 w-4 h-4 bg-slate-600 rounded-full border-4 border-slate-900"></div>
+                    <div class="glass-card p-8 rounded-2xl hover:border-slate-500/30 transition-colors">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-1">Higher Secondary (Class XII)</h3>
+                                <p class="text-slate-400 font-medium">NIHSS</p>
+                            </div>
+                            <span class="text-sm text-slate-500 mt-2 md:mt-0 bg-slate-800 px-3 py-1 rounded-full">2018 - 2020</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gs-reveal">
+                <h2 class="text-4xl font-display font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
+                <p class="text-slate-400">Showcasing my best work</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card group relative overflow-hidden rounded-2xl glass-card gs-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="p-8 relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="px-3 py-1 text-xs font-medium bg-blue-500/10 text-blue-400 rounded-full">MERN</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-purple-500/10 text-purple-400 rounded-full">E-Commerce</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">E-Commerce Web Application</h3>
+                        <p class="text-slate-400 mb-6 leading-relaxed">
+                            Developed a comprehensive e-commerce application using the MERN stack. Features include dynamic shopping experience, 
+                            real-time updates, secure authentication, and seamless integration of MongoDB, Express.js, React, and Node.js.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">React</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">Node.js</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">MongoDB</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">Express</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">JWT Auth</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                            View on GitHub
+                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group relative overflow-hidden rounded-2xl glass-card gs-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="p-8 relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="px-3 py-1 text-xs font-medium bg-purple-500/10 text-purple-400 rounded-full">Education</span>
+                                <span class="px-3 py-1 text-xs font-medium bg-green-500/10 text-green-400 rounded-full">Management</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors">College Management System</h3>
+                        <p class="text-slate-400 mb-6 leading-relaxed">
+                            Engineered a College Management Application designed for administrators. Streamlines academic progress and attendance tracking, 
+                            serving as a secure communication portal for efficient educational institution management.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">React</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">Node.js</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">Express</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">MongoDB</span>
+                            <span class="text-xs px-3 py-1 bg-slate-800 rounded-full text-slate-300">REST API</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-purple-400 hover:text-purple-300 font-medium transition-colors">
+                            View on GitHub
+                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-slate-900/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gs-reveal">
+                <h2 class="text-4xl font-display font-bold mb-4">Technical <span class="gradient-text">Skills</span></h2>
+                <p class="text-slate-400">Technologies I work with</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Frontend -->
+                <div class="glass-card p-8 rounded-2xl gs-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">React</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">Next.js</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">JavaScript</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">TypeScript</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">HTML5/CSS3</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-blue-500 hover:text-blue-400 cursor-default">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="glass-card p-8 rounded-2xl gs-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">Node.js</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">Express.js</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">REST APIs</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">MongoDB</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">SQL</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-green-500 hover:text-green-400 cursor-default">OAuth</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Others -->
+                <div class="glass-card p-8 rounded-2xl gs-reveal">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Tools & Cloud</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">Git</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">GitHub</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">AWS Basics</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">GCP Basics</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">Unit Testing</span>
+                        <span class="skill-tag px-4 py-2 bg-slate-800 rounded-lg text-slate-300 text-sm border border-slate-700 hover:border-purple-500 hover:text-purple-400 cursor-default">VS Code</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="mt-12 glass-card p-8 rounded-2xl gs-reveal">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-5 h-5 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                    </svg>
+                    Languages
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex items-center space-x-3 p-4 bg-slate-800/50 rounded-xl">
+                        <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                        <div>
+                            <p class="text-white font-medium">English</p>
+                            <p class="text-xs text-slate-400">Speak, Write, Read</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-4 bg-slate-800/50 rounded-xl">
+                        <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                        <div>
+                            <p class="text-white font-medium">Malayalam</p>
+                            <p class="text-xs text-slate-400">Speak, Write, Read</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-4 bg-slate-800/50 rounded-xl">
+                        <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                        <div>
+                            <p class="text-white font-medium">Arabic</p>
+                            <p class="text-xs text-slate-400">Write, Read</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-4 bg-slate-800/50 rounded-xl">
+                        <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                        <div>
+                            <p class="text-white font-medium">Hindi</p>
+                            <p class="text-xs text-slate-400">Write, Read</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-4 bg-slate-800/50 rounded-xl">
+                        <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                        <div>
+                            <p class="text-white font-medium">Tamil</p>
+                            <p class="text-xs text-slate-400">Speak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center gs-reveal">
+            <h2 class="text-4xl font-display font-bold mb-4">Let's Work <span class="gradient-text">Together</span></h2>
+            <p class="text-slate-400 mb-12">Have a project in mind? Let's build something amazing.</p>
+
+            <div class="glass-card p-12 rounded-3xl">
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <a href="mailto:Pmuhammadshibli@gmail.com" class="group p-6 bg-slate-800/50 rounded-2xl hover:bg-slate-800 transition-all hover:scale-105">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/30 transition-colors">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-medium mb-1">Email</h3>
+                        <p class="text-sm text-slate-400">Pmuhammadshibli@gmail.com</p>
+                    </a>
+
+                    <a href="tel:+971543695737" class="group p-6 bg-slate-800/50 rounded-2xl hover:bg-slate-800 transition-all hover:scale-105">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500/30 transition-colors">
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-medium mb-1">Phone</h3>
+                        <p class="text-sm text-slate-400">+971 54 369 5737</p>
+                    </a>
+
+                    <div class="group p-6 bg-slate-800/50 rounded-2xl">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-medium mb-1">Location</h3>
+                        <p class="text-sm text-slate-400">Abu Dhabi, UAE</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center space-x-6">
+                    <a href="https://github.com" target="_blank" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-700 hover:text-white transition-all hover:scale-110">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-700 hover:text-white transition-all hover:scale-110">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-slate-500 text-sm">
+        <p>&copy; 2024 Muhammad Shibli. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal animations
+        gsap.utils.toArray('.gs-reveal').forEach(element => {
+            gsap.fromTo(element, 
+                {
+                    opacity: 0,
+                    y: 50
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-slate-900/80');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-slate-900/80');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
